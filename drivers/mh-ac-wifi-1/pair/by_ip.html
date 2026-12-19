@@ -14,14 +14,24 @@
     let interval = null;
 
     function IPChanged() {
-        let ip = document.getElementById('ip')
-        let button = document.getElementById('verify');
-        let basicText = Homey.__('pair.verifying');
-        ip.disabled = true;
+        const ipInput = document.getElementById('ip');
+        const button = document.getElementById('verify');
+        const ipAddress = ipInput.value.trim();
+
+        if (!ipAddress) {
+            Homey.alert(Homey.__('device.address_empty'));
+            return;
+        }
+
+        const basicText = Homey.__('pair.verifying');
+        ipInput.disabled = true;
         button.disabled = true;
         button.classList.add('is-disabled');
         button.innerText = basicText;
 
+        if (interval !== null) {
+            clearInterval(interval);
+        }
         interval = window.setInterval(function () {
             if (button.innerText.length > (basicText.length + 3)) {
                 button.innerText = basicText;
@@ -30,33 +40,34 @@
             }
         }, 1000);
 
-        Homey.emit("ipVerify", ip.value).then(function (result) {
-            console.log('Received result: ' + (result ? 1 : 0));
+        Homey.emit("ipVerify", ipAddress).then(function (result) {
             if (result !== false) {
-                //build device
                 Homey.createDevice({
-                    name: 'MH-AC-WIFI-1 (' + ip.value + ')',
+                    name: 'MH-AC-WIFI-1 (' + ipAddress + ')',
                     data: {
                         id: result,
                     },
                     store: {
-                        address: ip.value,
+                        address: ipAddress,
                     },
                 }).then(function () {
+                    clearInterval(interval);
+                    interval = null;
                     Homey.done();
                 }).catch(function (error) {
-                    Homey.alert(error);
+                    reset(error);
                 });
                 return;
             }
             reset(Homey.__('pair.error', {}));
-        }).catch(err => {
+        }).catch(function (err) {
             reset(err);
         });
 
         function reset(msg) {
             clearInterval(interval);
-            ip.disabled = false;
+            interval = null;
+            ipInput.disabled = false;
             button.disabled = false;
             button.classList.remove('is-disabled');
             button.innerText = Homey.__('pair.verify');
