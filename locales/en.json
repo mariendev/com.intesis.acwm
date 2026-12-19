@@ -11,6 +11,7 @@
     "address_empty": "IP address cannot be empty",
     "address_not_found": "No Intesis device found on {address}",
     "api_unavailable": "Intesis API not available",
+    "not_available": "Device is not available",
     "error": "Error {message}"
   }
 }

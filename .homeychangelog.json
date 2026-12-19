@@ -34,5 +34,9 @@
   "1.0.10": {
     "en": "Fixed connection issues, editable IP address and clearer connection errors",
     "nl": "Opgelost: connectie problemen opgelost, IP-adres aanpasbaar en duidelijkere verbindingsfouten"
+  },
+  "1.1.0": {
+    "en": "Added Homey Portal compatibility (standard target_temperature, measure_temperature, and thermostat_mode capabilities), fixed remote Flow cards, and modernized codebase for Homey v12.9+ (Node.js 22)",
+    "nl": "Compatibiliteit met Homey Portal toegevoegd (standaard target_temperature, measure_temperature en thermostat_mode capabilities), afstandsbediening Flow-kaarten opgelost en codebase gemoderniseerd voor Homey v12.9+ (Node.js 22)"
   }
 }
